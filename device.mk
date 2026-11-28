@@ -21,6 +21,11 @@ PRODUCT_COPY_FILES += \
 TARGET_SCREEN_HEIGHT := 2772
 TARGET_SCREEN_WIDTH := 1240
 
+# Camera / Media
+PRODUCT_NO_CAMERA := true
+PRODUCT_PACKAGES += \
+    media_profiles_V1_0.xml_symlink
+
 # Display
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display/displayconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946583411818883.xml
@@ -69,3 +74,6 @@ $(call inherit-product, device/oneplus/sm8650-common/common.mk)
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/audi/audi-vendor.mk)
+
+# OPlus Camera
+$(call inherit-product-if-exists, vendor/oplus/camera/audi/opluscamera.mk)
