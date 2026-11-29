@@ -24,7 +24,9 @@ TARGET_SCREEN_WIDTH := 1240
 # Camera / Media
 PRODUCT_NO_CAMERA := true
 PRODUCT_PACKAGES += \
-    media_profiles_V1_0.xml_symlink
+    media_profiles_V1_0.xml_symlink \
+    media_profiles_cliffs_v1.xml_symlink \
+    media_profiles_cliffs_v0.xml_symlink
 
 # Display
 PRODUCT_COPY_FILES += \

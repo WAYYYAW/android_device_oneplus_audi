@@ -21,3 +21,17 @@ install_symlink {
     installed_location: "etc/media_profiles_V1_0.xml",
     symlink_target: "/odm/etc/camera/media_profiles.xml",
 }
+
+install_symlink {
+    name: "media_profiles_cliffs_v1.xml_symlink",
+    device_specific: true,
+    installed_location: "etc/media_profiles_cliffs_v1.xml",
+    symlink_target: "/odm/etc/camera/media_profiles.xml",
+}
+
+install_symlink {
+    name: "media_profiles_cliffs_v0.xml_symlink",
+    device_specific: true,
+    installed_location: "etc/media_profiles_cliffs_v0.xml",
+    symlink_target: "/odm/etc/camera/media_profiles.xml",
+}
