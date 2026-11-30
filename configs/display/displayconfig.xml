@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+     OnePlus Ace 3V (audi) Display & UltraHDR Configuration
+     Panel: BOE AA553 P 7 A0001 dsc cmd mode panel
+     Spec: global HBM peak ~1100 nits (typ), local peak ~2150 nits (typ)
+     Normal max assumed at HBM transitionPoint 0.85 (~550 nits, verify by measurement)
+     Note: dense piecewise-collinear points ensure MonotoneCubicSpline in
+           PhysicalMappingStrategy has exact linear tangents (zero round-trip distortion).
+-->
 <displayConfiguration>
     <densityMapping>
         <density>
@@ -13,6 +21,125 @@
         </density>
     </densityMapping>
 
+    <screenBrightnessMap interpolation="linear">
+        <point>
+            <value>0.0</value>
+            <nits>2.0000</nits>
+        </point>
+        <point>
+            <value>0.01</value>
+            <nits>8.4471</nits>
+        </point>
+        <point>
+            <value>0.02</value>
+            <nits>14.8941</nits>
+        </point>
+        <point>
+            <value>0.05</value>
+            <nits>34.2353</nits>
+        </point>
+        <point>
+            <value>0.10</value>
+            <nits>66.4706</nits>
+        </point>
+        <point>
+            <value>0.15</value>
+            <nits>98.7059</nits>
+        </point>
+        <point>
+            <value>0.20</value>
+            <nits>130.9412</nits>
+        </point>
+        <point>
+            <value>0.25</value>
+            <nits>163.1765</nits>
+        </point>
+        <point>
+            <value>0.30</value>
+            <nits>195.4118</nits>
+        </point>
+        <point>
+            <value>0.35</value>
+            <nits>227.6471</nits>
+        </point>
+        <point>
+            <value>0.40</value>
+            <nits>259.8824</nits>
+        </point>
+        <point>
+            <value>0.45</value>
+            <nits>292.1176</nits>
+        </point>
+        <point>
+            <value>0.50</value>
+            <nits>324.3529</nits>
+        </point>
+        <point>
+            <value>0.55</value>
+            <nits>356.5882</nits>
+        </point>
+        <point>
+            <value>0.60</value>
+            <nits>388.8235</nits>
+        </point>
+        <point>
+            <value>0.65</value>
+            <nits>421.0588</nits>
+        </point>
+        <point>
+            <value>0.70</value>
+            <nits>453.2941</nits>
+        </point>
+        <point>
+            <value>0.75</value>
+            <nits>485.5294</nits>
+        </point>
+        <point>
+            <value>0.80</value>
+            <nits>517.7647</nits>
+        </point>
+        <point>
+            <value>0.83</value>
+            <nits>537.1059</nits>
+        </point>
+        <point>
+            <value>0.845</value>
+            <nits>546.7765</nits>
+        </point>
+        <point>
+            <value>0.849</value>
+            <nits>549.3553</nits>
+        </point>
+        <point>
+            <value>0.85</value>
+            <nits>550.0000</nits>
+        </point>
+        <point>
+            <value>0.851</value>
+            <nits>553.6667</nits>
+        </point>
+        <point>
+            <value>0.86</value>
+            <nits>586.6667</nits>
+        </point>
+        <point>
+            <value>0.88</value>
+            <nits>660.0000</nits>
+        </point>
+        <point>
+            <value>0.92</value>
+            <nits>806.6667</nits>
+        </point>
+        <point>
+            <value>0.96</value>
+            <nits>953.3333</nits>
+        </point>
+        <point>
+            <value>1.0</value>
+            <nits>1100.0000</nits>
+        </point>
+    </screenBrightnessMap>
+
     <highBrightnessMode enabled="true">
         <transitionPoint>0.85</transitionPoint>
         <minimumHdrPercentOfScreen>0.1</minimumHdrPercentOfScreen>
@@ -23,5 +150,108 @@
         <timeMaxSecs>300</timeMaxSecs>         // Maximum time of HBM allowed in that window.
         <timeMinSecs>60</timeMinSecs>          // Minimum time remaining required to switch
         </timing>                              //   HBM on for.
+
+        <!-- UltraHDR (JPEG_R / HEIC Gainmap) headroom. hdrNits = sdrNits * hdrRatio,
+             kept at or below the AA553 full-screen HBM peak (~1100 nits); 8x max ratio. -->
+        <sdrHdrRatioMap>
+            <point>
+                <sdrNits>2.000</sdrNits>
+                <hdrRatio>4.000</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>10.000</sdrNits>
+                <hdrRatio>6.000</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>50.000</sdrNits>
+                <hdrRatio>8.000</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>200.000</sdrNits>
+                <hdrRatio>5.500</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>550.000</sdrNits>
+                <hdrRatio>2.000</hdrRatio>
+            </point>
+            <point>
+                <sdrNits>1100.000</sdrNits>
+                <hdrRatio>1.000</hdrRatio>
+            </point>
+        </sdrHdrRatioMap>
     </highBrightnessMode>
+
+    <ambientBrightnessChangeThresholds>
+        <brighteningThresholds>
+            <minimum>2</minimum>
+            <brightnessThresholdPoints>
+                <brightnessThresholdPoint>
+                    <threshold>0</threshold><percentage>15</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>50</threshold><percentage>20</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>150</threshold><percentage>25</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>500</threshold><percentage>25</percentage>
+                </brightnessThresholdPoint>
+            </brightnessThresholdPoints>
+        </brighteningThresholds>
+        <darkeningThresholds>
+            <minimum>2</minimum>
+            <brightnessThresholdPoints>
+                <brightnessThresholdPoint>
+                    <threshold>0</threshold><percentage>20</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>50</threshold><percentage>20</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>150</threshold><percentage>25</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>500</threshold><percentage>30</percentage>
+                </brightnessThresholdPoint>
+            </brightnessThresholdPoints>
+        </darkeningThresholds>
+    </ambientBrightnessChangeThresholds>
+
+    <ambientBrightnessChangeThresholdsIdle>
+        <brighteningThresholds>
+            <minimum>2</minimum>
+            <brightnessThresholdPoints>
+                <brightnessThresholdPoint>
+                    <threshold>0</threshold><percentage>15</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>50</threshold><percentage>20</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>150</threshold><percentage>25</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>500</threshold><percentage>25</percentage>
+                </brightnessThresholdPoint>
+            </brightnessThresholdPoints>
+        </brighteningThresholds>
+        <darkeningThresholds>
+            <minimum>2</minimum>
+            <brightnessThresholdPoints>
+                <brightnessThresholdPoint>
+                    <threshold>0</threshold><percentage>20</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>50</threshold><percentage>20</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>150</threshold><percentage>25</percentage>
+                </brightnessThresholdPoint>
+                <brightnessThresholdPoint>
+                    <threshold>500</threshold><percentage>30</percentage>
+                </brightnessThresholdPoint>
+            </brightnessThresholdPoints>
+        </darkeningThresholds>
+    </ambientBrightnessChangeThresholdsIdle>
 </displayConfiguration>
