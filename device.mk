@@ -25,6 +25,8 @@ TARGET_SCREEN_WIDTH := 1240
 PRODUCT_PACKAGES += \
     CatShare
 
+# Custom kernel enables CONFIG_SYSVIPC=y for Droidspaces, which diverges from GKI android-base.config
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 # Camera / Media
 PRODUCT_NO_CAMERA := true

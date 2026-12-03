@@ -24,6 +24,7 @@ TARGET_SCREEN_DENSITY := 530
 
 # Kernel
 TARGET_KERNEL_ADDITIONAL_FLAGS += CONFIG_AUDI_DTB=y
+TARGET_KERNEL_CONFIG += vendor/oplus/audi_opt.config
 
 # Properties
 TARGET_ODM_PROP += $(DEVICE_PATH)/properties/odm.prop
