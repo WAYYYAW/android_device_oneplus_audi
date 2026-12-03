@@ -21,6 +21,11 @@ PRODUCT_COPY_FILES += \
 TARGET_SCREEN_HEIGHT := 2772
 TARGET_SCREEN_WIDTH := 1240
 
+# CatShare (Mutual Transfer Alliance / 互传)
+PRODUCT_PACKAGES += \
+    CatShare
+
+
 # Camera / Media
 PRODUCT_NO_CAMERA := true
 PRODUCT_PACKAGES += \
